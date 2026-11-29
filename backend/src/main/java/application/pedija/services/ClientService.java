@@ -33,10 +33,6 @@ public class ClientService {
     return clients.stream().map(clientMapper::toResponse).toList();
   }
 
-  public List<ResponseClient> findAll() {
-    return findAll(null);
-  }
-
   public ResponseClient findById(Long id) {
     Optional<Client> cliente = clientRepository.findById(id);
     Client client = cliente.orElseThrow(() -> new ResourceNotFoundException("Client", id));
