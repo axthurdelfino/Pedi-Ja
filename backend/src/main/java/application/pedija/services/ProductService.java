@@ -32,17 +32,13 @@ public class ProductService {
     this.stockMovementService = stockMovementService;
   }
 
-  public List<ResponseProduct> findAll(String nome) {
-    List<Product> products = nome == null || nome.isBlank()
-        ? productRepository.findAll()
-        : productRepository.findByNomeContaining(nome);
+  public List<ResponseProduct> findAll() {
+    List<Product> products = productRepository.findAll();
+
 
     return products.stream().map(productMapper::toResponse).toList();
   }
 
-  public List<ResponseProduct> findAll() {
-    return findAll(null);
-  }
 
   public ResponseProduct findById(Long id) {
     Optional<Product> result = productRepository.findById(id);
